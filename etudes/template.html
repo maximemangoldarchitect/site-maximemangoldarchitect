@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:">
+<title>Maxime Mangold Architect</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:clamp(14px,1.52vw,38px);--head:clamp(82px,7vw,138px);--gap:clamp(6px,.65vw,18px);--bg:#fff;--fg:#10100f;--sub:#62625f}
+body{margin:0;background:var(--bg);color:var(--fg);font:clamp(15px,1.24vw,25px)/1.16 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.037em}
+body.dark{--bg:#10100f;--fg:#fafaf7;--sub:#bcbcb9}
+a,button,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;text-align:left;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+img,video{display:block;width:100%;height:100%;object-fit:contain}
+figure,h1,h2,p{margin:0;font:inherit}
+p+p{margin-top:1em}
+header,.bar,.split,nav,.tools,.id,.caption{display:flex;align-items:center;justify-content:space-between}
+header{height:var(--head);background:var(--bg);position:sticky;top:0;z-index:4;padding:0 var(--p);gap:2vw}
+.id{font-size:clamp(26px,2.77vw,74px);letter-spacing:-.065em;white-space:nowrap;line-height:1;font-weight:500;word-spacing:.04em}
+nav,.tools{gap:clamp(16px,1.75vw,60px)}
+nav a{position:relative;padding-block:.5em}
+nav a.active:before{content:'';position:absolute;width:.4em;height:.4em;background:currentColor;border-radius:100%;left:-.64em;top:calc(50% - .21em)}
+nav a:hover,.bar button:hover,.txt:hover,.caption a:hover,.about a:hover,.tools a:hover,.folio button:hover{text-decoration:underline;text-underline-offset:.18em}
+main{padding:0 var(--p) var(--p)}
+.atlas,.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.plate{display:block;position:relative;overflow:hidden}
+.plate img{object-fit:cover}
+.plate.drawing img{object-fit:contain}
+.atlas .plate{grid-column:span var(--span);height:30.3vw}
+.atlas .plate:nth-child(n+4){height:25vw}
+.atlas .plate:nth-child(n+7):nth-child(-n+9){height:29.8vw}
+.atlas .plate:nth-child(n+13):nth-child(-n+15){height:31vw}
+.plate .tag{position:absolute;bottom:0;left:0;max-width:100%;background:#fff;color:#10100f;padding:.43em .65em .16em 0;opacity:0;pointer-events:none;font-size:.86em}
+.plate:hover .tag,.plate:focus-visible .tag{opacity:1}
+small,.counter{font-size:clamp(12px,.93vw,19px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.grid{gap:clamp(26px,3vw,74px) var(--p);grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid .plate{height:clamp(15vw,36svh,25vw)}
+.caption{margin-top:.55em;gap:.45em;font-size:.91em;align-items:baseline}
+.caption a{flex:1}
+.caption button{white-space:nowrap;text-align:right;font-size:.86em;font-variant-numeric:tabular-nums;padding:.35em 0;min-width:4.7em}
+.caption button:hover{opacity:.55}
+.bar{margin-top:var(--p);gap:1em}
+.counter{min-width:4em;text-align:center}
+.arrow{font-size:1.55em;line-height:1;padding:.12em .18em}
+.index .row{display:grid;grid-template-columns:8% 12% 1fr 13% 13%;align-items:center;gap:0;border-top:1px solid;padding:12px 0}
+.index .row img{height:clamp(65px,9vh,140px);width:80%;object-fit:cover}
+.index .row span{font-size:clamp(24px,2.65vw,68px);letter-spacing:-.057em;padding-right:.5em;line-height:1}
+.index .row:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.1em}
+.index .row small:last-child{text-align:right}
+.section-line{margin:2vw 0 .8em;display:flex;align-items:baseline;justify-content:space-between;color:var(--sub)}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - var(--head) - var(--p));min-height:320px}
+.pair{display:flex;gap:var(--gap);align-items:stretch;justify-content:center;min-height:0}
+.pair .plate{width:min(calc(50% - var(--gap)/2),53svh)}
+.pair .plate.land{width:min(65%,99svh)}
+.pair .plate.land + .land,.pair:has(.land + .land) .land{width:50%;aspect-ratio:3/2;height:auto;align-self:center;max-height:100%}
+.pair .plate img{object-position:center}
+.seqname{display:flex;flex-direction:column;gap:.3em}
+.seqname small{color:var(--sub)}
+.seqfoot{display:grid;grid-template-columns:1fr auto 1fr}
+.seqfoot>.tools:last-child{justify-self:end}
+.filmLink{font-size:.92em}
+.viewer{position:relative}
+.viewer.reading{display:flex;flex-direction:column-reverse;height:auto;min-height:auto}
+.viewer.reading .bar{position:sticky;top:var(--head);background:var(--bg);z-index:2;margin:0;padding:14px 0;border-top:1px solid}
+.viewer.reading .meta{margin-top:1em}
+.viewer.reading .mini button{min-width:0}
+#play{min-width:4em;text-align:right}
+#play::after{display:inline-block;content:'';margin-left:.5em;border-left:.6em solid currentColor;border-block:.35em solid transparent}
+#play[data-playing=true]::after{height:.65em;width:.22em;border-block:0;border-inline:.13em solid currentColor}
+.viewer .focus{position:relative;min-height:0;display:grid;place-items:center}
+.focus>img{position:absolute;inset:0;cursor:zoom-in}
+.focus button{height:100%;position:absolute;top:0;width:38%;z-index:1}
+.focus #prev{left:0;cursor:w-resize}
+.focus #next{right:0;cursor:e-resize}
+.viewer .bar{display:grid;grid-template-columns:1fr auto 1fr}
+.viewer .tools:last-child{justify-self:end}
+.meta{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4vw;padding:var(--p) 0}
+.meta>div:nth-child(2){font-size:clamp(21px,2.1vw,47px);letter-spacing:-.045em;line-height:1.08}
+.meta aside{display:flex;gap:1em;align-items:baseline;flex-direction:column}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding-top:2em}
+.mini button{aspect-ratio:4/3;min-height:0;overflow:hidden}
+.mini img{object-fit:contain}
+.mini button:hover{opacity:.66}
+.about{display:grid;grid-template-columns:53fr 41fr;gap:6vw;margin-top:3vw}
+.statement{font-size:clamp(26px,3.15vw,80px);letter-spacing:-.055em;line-height:1.02}
+.field{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.11em}
+.field.chosen{color:#75756d}
+.about figure{align-self:start;position:sticky;top:var(--head)}
+.about figure img{height:52svh}
+.about figcaption{margin-top:1em}
+.about .bio{font-size:1.16em;line-height:1.23;margin:3.2em 0 2em;max-width:39ch}
+address{font-style:normal;line-height:1.3}
+dialog{padding:0;background:var(--bg);color:var(--fg);border:0}
+dialog::backdrop{background:rgba(0,0,0,.62)}
+#movies{width:min(92vw,640px);padding:24px}
+#movies p{line-height:1.33;margin:1.6em 0;color:var(--sub)}
+input{max-width:100%;font-size:16px}
+#movies video{margin:1em 0;max-height:48svh;background:#000}
+[hidden]{display:none!important}
+#zoom{max-width:100%;max-height:100%;width:100%;height:100%;overflow:auto}
+#zoom img{width:max(145vw,1300px);height:auto;cursor:zoom-out}
+#zoom button{position:fixed;right:var(--p);top:var(--p);padding:.6em 1em;background:var(--bg)}
+@media(max-width:850px){
+:root{--head:100px;--gap:5px}
+header{display:grid;grid-template-columns:repeat(5,auto);grid-template-rows:1fr auto;gap:0;padding:13px var(--p) 9px}
+header nav,header nav:first-of-type{display:contents}header nav:first-of-type a:first-child{margin-left:9px}
+.id{grid-column:1/-1;font-size:clamp(25px,6.8vw,36px);justify-self:start}
+nav{gap:18px}nav:first-of-type{padding-left:9px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid .plate{height:45vw}
+.atlas .plate:nth-child(n){height:56vw;grid-column:span 6}
+.atlas .plate:nth-child(3n){height:65vw;grid-column:span 12}
+.about{display:flex;flex-direction:column;gap:18px;margin-top:5vw}
+.about article{display:contents}
+.about figure{position:static;width:100%}
+.about figure img{height:33svh}
+.bio,.about address{order:3}
+.about .bio{margin:18px 0 0}
+.index .row{grid-template-columns:20% 1fr 25%;gap:3px;padding:10px 0}
+.index .row img{grid-row:1/3;grid-column:1}
+.index .row span{font-size:21px;grid-column:2;grid-row:1/3}
+.index .row small{text-align:right;grid-column:3}
+.index .row small:first-child{display:none}
+.index .row small:nth-child(4){grid-row:1;align-self:end}
+.index .row small:last-child{grid-row:2;align-self:start}
+.viewer .bar,.seqfoot{grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.viewer .bar .tools:nth-child(2),.seqfoot .tools:nth-child(2){grid-column:2;grid-row:1}
+.viewer .bar .tools:last-child,.seqfoot .tools:last-child{grid-column:1/-1;justify-self:stretch}
+.seqfoot .tools:last-child{min-height:31px}
+.meta{grid-template-columns:1fr;gap:1.5em}
+.mini{grid-template-columns:repeat(2,1fr)}
+.pair{flex-direction:column}
+.pair .plate:nth-child(n){width:100%;height:50%;max-height:50%;aspect-ratio:auto}
+.pair .plate:not(.land) img{object-fit:contain}
+.pair:not(:has(.land)){flex-direction:row;align-items:center}
+.pair:not(:has(.land)) .plate{height:72vw;max-height:100%}
+.pair:not(:has(.land)) img{object-fit:cover}
+}
+@media(max-width:540px){
+.grid{grid-template-columns:1fr}
+.grid .plate{height:78vw}
+.caption{font-size:16px}
+.caption button{min-height:36px}
+header{font-size:14px}
+nav{gap:14px}
+.counter{min-width:3em}
+.tools{gap:10px}
+}
+</style></head>
+<body>
+<header>
+<a class="id" href="#atlas">Maxime Mangold Architect</a>
+<nav aria-label="Projects"><a href="#grid">Grid</a><a href="#atlas">Atlas</a><a href="#sequence">Sequence</a></nav>
+<nav aria-label="Information"><a href="#index">Index</a><a href="#about">About</a></nav>
+</header>
+<main></main>
+<dialog id="zoom"><button data-close>Close ×</button><img alt=""></dialog>
+<dialog id="movies">
+<div class="split"><h2>Super 8</h2><button data-close>Close ×</button></div>
+<p>Select a local film to preview it in its original frame. The video stays on this device for this session. MP4 (H.264) is recommended.</p>
+<input aria-label="Choose a local film" type="file" accept="video/*,.mov,.m4v">
+<video playsinline controls hidden></video><p role="status" hidden></p>
+</dialog>
+<script>
+const edition=/*EDITION*/null;
+if(!edition)document.querySelector('main').textContent='Use build.py with a local edition to preview these studies.';
+else init(edition);
+function init({projects,covers,atlas,sequence,fields,drawings,sources,films,office}){
+// Avoid rebuilding data URLs when switching between views.
+for(const [id,uri] of Object.entries(sources)){
+ const bytes=Uint8Array.from(atob(uri.split(',')[1]), c=>c.charCodeAt(0));
+ sources[id]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+}
+const $=q=>document.querySelector(q), main=$('main'), button=(attr,title)=>'<button '+attr+'>'+title+'</button>';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const records=projects.map(([id,name,city,date,type,description,credit,frames])=>({id:esc(id),name:esc(name),city:esc(city),date:esc(date),type:esc(type),description:esc(description),credit:esc(credit),frames,ids:frames.map(f=>f[0])}));
+const lookup=n=>records.find(p=>p.ids.includes(n)), num=n=>String(n).padStart(2,'0');
+const label=n=>esc(lookup(n).frames.find(f=>f[0]===n)[1]);
+const image=n=>'<img src="'+sources[n]+'" alt="'+lookup(n).name+' — '+label(n)+'">';
+const plate=(n,span=1,tag=false)=>'<a href="#view/'+n+'" style="--span:'+span+'" class="plate '+(drawings.includes(n)?'drawing':'')+'">'+image(n)+(tag?'<span class="tag">'+lookup(n).name+' / '+label(n)+'</span>':'')+'</a>';
+const arrows=(i,l)=>'<div class="tools">'+button('class="arrow" data-step="-1" aria-label="Previous"','←')+'<span class="counter" aria-live="polite">'+num(i+1)+' / '+num(l)+'</span>'+button('class="arrow" data-step="1" aria-label="Next"','→')+'</div>';
+const gallery=covers.slice(), urls=new Map(), locations={};
+let view='', origin='atlas', frame, shot=0, info=false, playing=false, timer, currentFilm;
+function gridCard(k){
+ const n=gallery[k],p=lookup(n);
+ return plate(n)+'<div class="caption"><a href="#view/'+n+'">'+p.name+'</a>'+button('data-cycle="'+k+'" aria-label="Next image — '+p.name+'"',num(p.ids.indexOf(n)+1)+' / '+num(p.ids.length)+'　→')+'</div>';
+}
+function filmButton(p){
+ return films.some(group=>lookup(group[0])===p)?button('data-film="'+p.id+'" class="filmLink" title="Preview a local Super 8 file"','▷ Super 8'):'';
+}
+function showPair(){
+ const pair=sequence[shot], p=lookup(pair[0]);
+ main.innerHTML='<div class="pair">'+pair.map(n=>plate(n)).join('')+'</div><div class="bar seqfoot"><a class="seqname" href="#view/'+pair[0]+'">'+p.name+'<small>'+pair.map(label).join(' / ')+'</small></a>'+arrows(shot,sequence.length)+'<div class="tools">'+filmButton(p)+button('id="play" data-playing="'+playing+'" aria-label="Toggle slideshow"',playing?'Pause':'Play')+'</div></div>';
+ for(const el of main.querySelectorAll('img')){
+  const size=()=>el.parentNode?.classList.toggle('land',el.naturalWidth>el.naturalHeight);
+  if(el.complete)size();else el.onload=size;
+ }
+ clearTimeout(timer);
+ if(playing)timer=setTimeout(()=>move(1),5500);
+}
+function details(){
+ main.classList.toggle('reading',info);
+ const p=lookup(frame), n=p.ids.indexOf(frame);
+ const btns='<div class="tools"><a class="txt" href="#'+origin+'">← '+origin[0].toUpperCase()+origin.slice(1)+'</a>'+filmButton(p)+button('id="info"',info?'Images':'Info +')+'</div>';
+ let content=info?'<div><div class="meta"><aside><h1>'+p.name+'</h1><div>'+p.city+'<br>'+p.date+'</div><small>'+p.id+'</small></aside><div>'+p.description+'</div><aside><p>'+p.type+'</p><p>'+p.credit+'</p></aside></div><div class="mini">'+p.ids.map(k=>button('data-jump="'+k+'"',image(k))).join('')+'</div></div>':'<div class="focus">'+image(frame)+button('data-step="-1" id="prev" aria-label="Previous image"','')+button('data-step="1" id="next" aria-label="Next image"','')+'</div>';
+ main.innerHTML=content+'<div class="bar"><div class="seqname">'+p.name+'<small>'+label(frame)+'</small></div>'+arrows(n,p.ids.length)+btns+'</div>';
+}
+function jump(n){
+ info=false;frame=n;history.replaceState(null,'','#view/'+frame);details();scrollTo(0,0);
+}
+function move(step){
+ if(view==='sequence'){shot=(shot+step+sequence.length)%sequence.length;showPair()}
+ if(view==='view'){const ids=lookup(frame).ids;jump(ids[(ids.indexOf(frame)+step+ids.length)%ids.length])}
+}
+function selectField(i){
+ const [word,title,n]=fields[i];
+ $('#reference').innerHTML=plate(n)+'<figcaption class="split"><small>'+esc(title)+'</small><small>'+lookup(n).name+'</small></figcaption>';
+ main.querySelectorAll('.field').forEach((el,k)=>el.classList.toggle('chosen',k===i));
+}
+function about(){
+ const part=i=>button('class="field" data-field="'+i+'"',esc(fields[i][0])+(i===2?'':','));
+ main.innerHTML='<article><p class="statement">'+esc(office.intro)+'</p><p class="statement">Each project explores the interplay of '+part(0)+' '+part(1)+' '+part(2)+' and '+part(3)+' revealing the potential of space through their interaction.</p><div class="bio"><p>'+esc(office.bio)+'</p><p>'+esc(office.research)+'</p></div><address><a href="mailto:mail@maximemangold.com">mail@maximemangold.com</a><br>'+esc(office.address)+'<br><a href="https://www.instagram.com/maximemangold_architect/" rel="noopener noreferrer" target="_blank">Instagram ↗</a></address></article><figure id="reference"></figure>';
+ main.querySelectorAll('.field').forEach(el=>{el.onmouseenter=el.onfocus=el.onclick=()=>selectField(Number(el.dataset.field))});selectField(0);
+}
+function render(){
+ const old=view;
+ if(old&&old!=='view')locations[old]=scrollY;
+ let [slug,id]=location.hash.slice(1).split('/');
+ view=['about','index','grid','sequence'].includes(slug)||slug==='view'&&lookup(+id)?slug:'atlas';
+ playing=false;clearTimeout(timer);info=false;
+ document.body.classList.toggle('dark',view==='sequence');
+ document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+view;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ main.className=view;
+ if(view==='atlas')main.innerHTML=atlas.map(([n,s])=>plate(n,s,true)).join('');
+ if(view==='grid')main.innerHTML=gallery.map((_,k)=>'<figure>'+gridCard(k)+'</figure>').join('');
+ if(view==='sequence'){main.className='stage';showPair()}
+ if(view==='index')main.innerHTML='<div class="section-line"><small>Selected projects</small><small>'+num(records.length)+'</small></div>'+records.map((p,k)=>'<a class="row" href="#view/'+p.ids[0]+'"><small>'+p.id+'</small>'+image(covers[k])+'<span>'+p.name+'</span><small>'+p.city+'</small><small>'+p.date+'</small></a>').join('');
+ if(view==='about')about();
+ if(view==='view'){if(old&&old!=='view')origin=old;frame=+id;main.className='stage viewer';details()}
+ document.title=(view==='view'?lookup(frame).name+' — ':'')+'Maxime Mangold Architect';
+ scrollTo(0,old==='view'?(locations[view]||0):0);
+}
+const movies=$('#movies'), vid=$('video'), file=$('input'), msg=$('[role=status]'),zoom=$('#zoom');
+function attach(){
+ msg.hidden=true;vid.hidden=!urls.has(currentFilm);
+ if(!vid.hidden)vid.src=urls.get(currentFilm);
+ else{vid.removeAttribute('src');vid.load()}
+}
+file.onchange=()=>{
+ const f=file.files[0];if(!f)return;
+ if(urls.has(currentFilm))URL.revokeObjectURL(urls.get(currentFilm));
+ urls.set(currentFilm,URL.createObjectURL(f));attach();
+};
+vid.onerror=()=>{if(vid.hasAttribute('src')){msg.textContent='This browser cannot play this file. Choose an H.264 MP4 export.';msg.hidden=false}};
+movies.onclose=()=>vid.pause();
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(e.target.matches('.focus img')){zoom.querySelector('img').src=sources[frame];zoom.showModal();zoom.scrollTo((zoom.scrollWidth-zoom.clientWidth)/2,(zoom.scrollHeight-zoom.clientHeight)/2)}
+ if(e.target.matches('#zoom img'))zoom.close();
+ if(!b)return;
+ const d=b.dataset;
+ if('close' in d)b.closest('dialog').close();
+ if('cycle' in d){const i=+d.cycle, n=gallery[i],ids=lookup(n).ids;gallery[i]=ids[(ids.indexOf(n)+1)%ids.length];const fig=b.closest('figure');fig.innerHTML=gridCard(i);fig.querySelector('button').focus({preventScroll:true})}
+ if('step' in d)move(+d.step);
+ if('jump' in d)jump(+d.jump);
+ if(b.id==='play'){playing=!playing;showPair()}
+ if(b.id==='info'){info=!info;details();scrollTo(0,0)}
+ if('film' in d){currentFilm=d.film;file.value='';if(playing){playing=false;showPair()}movies.querySelector('h2').textContent='Super 8 / '+currentFilm;attach();movies.showModal()}
+});
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+ if(e.key==='Escape'&&view==='view'){if(info){info=false;details();scrollTo(0,0)}else location.hash=origin}
+});
+let start;
+main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+main.addEventListener('touchend',e=>{if(!start||info)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))move(dx<0?1:-1);start=null},{passive:true});
+history.scrollRestoration='manual';window.addEventListener('hashchange',render);render();
+}
+</script>
+</body></html>
