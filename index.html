@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxime Mangold Architect</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#151512;background:white;font:16px/1.15 Arial,sans-serif;letter-spacing:-.035em}
+button,a{background:none;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;border:none;padding:0;text-align:left}
+button:hover,a:hover,[aria-current=true]{text-decoration:underline;text-underline-offset:.18em}
+header,footer,.line,nav{display:flex;justify-content:space-between;align-items:baseline}
+header,footer{position:fixed;left:0;right:0;padding:20px 2vw;background:white;z-index:2}
+header{top:0}
+footer{bottom:0;align-items:center;font-size:14px}
+.brand{font-size:clamp(26px,3.55vw,80px);letter-spacing:-.072em;line-height:1}
+.brand:hover{text-decoration:none}
+nav{gap:2vw;font-size:clamp(16px,1.35vw,27px)}
+main{padding:calc(5vw + 50px) 2vw 95px}
+.sequence{display:grid;grid-template-columns:43fr 18fr 23fr;gap:6vw;align-items:center;height:100svh;padding-block:12vh}
+img,video{display:block;width:100%;object-fit:contain;max-height:62svh}
+.tile{width:100%;display:block}
+.tile:nth-child(2){transform:translateY(12vh)}
+.tile:nth-child(3){transform:translateY(-6vh)}
+.line{margin-top:9px;font-size:14px;gap:8px}
+small,.num{font:12px monospace;letter-spacing:0}
+.controls{display:flex;align-items:center;gap:22px}
+.arrow{font-size:30px;line-height:1}
+.row{border-top:1px solid;display:grid;grid-template-columns:16% 40% 1fr auto;width:100%;align-items:center;padding:12px 0;font-size:clamp(20px,3.5vw,70px);letter-spacing:-.06em}
+.row img{height:12vh;width:85%;object-position:left}
+.row span{font-size:16px;letter-spacing:-.035em}
+.viewer{display:grid;grid-template-columns:23% 1fr;gap:3vw;align-items:start}
+h1,p{margin:0 0 1em;font-weight:400}
+h1{font-size:3vw;letter-spacing:-.06em}
+.viewer img,.viewer video{height:65svh;max-height:none}
+.thumbs{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.thumbs img{height:45px;width:45px;object-fit:cover}
+.thumbs button[aria-current=true]{outline:1px solid;outline-offset:3px}
+.studio{font-size:clamp(24px,4vw,82px);letter-spacing:-.055em;padding-top:22vh}
+.studio p{max-width:23em}
+@media(max-width:740px){
+header{display:block;padding:14px 4vw}
+.brand{font-size:7.25vw}
+nav{margin-top:16px}
+main{padding:108px 4vw 78px}
+.sequence{height:auto;min-height:100svh;grid-template-columns:39fr 53fr;gap:26px 8%;padding:108px 4vw 85px}
+.tile:first-child{grid-column:span 2}
+.tile:nth-child(n){transform:none}
+.tile img{max-height:33svh}
+footer{padding:14px 4vw}
+.controls{gap:14px}
+.line{font-size:12px}
+.row{grid-template-columns:20% 1fr auto;gap:6px}
+.row span{grid-row:2;grid-column:2;font-size:13px}
+.row img{grid-row:span 2;height:70px}
+.viewer{display:flex;flex-direction:column;gap:16px}
+.viewer section{width:100%}
+h1{font-size:30px;margin-bottom:8px}
+.viewer img,.viewer video{height:45svh}
+.thumbs img{height:34px;width:34px}
+.studio{font-size:6.4vw}
+}
+</style>
+<header><a class="brand" href="#sequence">Maxime Mangold Architect</a><nav><a href="#sequence">Séquence</a><a href="#index">Index</a><a href="#studio">Studio</a></nav></header>
+<main></main><footer></footer>
+<script>
+const files={"401": "https://maximemangold.com/wp-content/uploads/2022/04/03_R.jpg", "405": "https://maximemangold.com/wp-content/uploads/2022/04/elements_DETAILS_reveler-16.png", "406": "https://maximemangold.com/wp-content/uploads/2022/04/034_R.jpg", "408": "https://maximemangold.com/wp-content/uploads/2022/04/02_R.jpg", "412": "https://maximemangold.com/wp-content/uploads/2022/04/09_R.jpg", "000": "https://maximemangold.com/wp-content/uploads/2022/04/opif_elements-01-01.png", "001": "https://maximemangold.com/wp-content/uploads/2022/04/001-copie.jpg", "004": "https://maximemangold.com/wp-content/uploads/2022/03/016.jpg", "006": "https://maximemangold.com/wp-content/uploads/2022/03/013.jpg", "012": "https://maximemangold.com/wp-content/uploads/2022/03/019.jpg", "014": "https://maximemangold.com/wp-content/uploads/2022/04/OPIF-PLAN-A2-50-2_mobile-2.png", "206": "https://maximemangold.com/wp-content/uploads/2022/04/4B1A2061_RR-1.jpg", "202": "https://maximemangold.com/wp-content/uploads/2022/04/flores_A.05.1-COUPE-PERS_20220428-01.jpg", "211": "https://maximemangold.com/wp-content/uploads/2022/04/4B1A1969-2-II_RR-1.jpg", "213": "https://maximemangold.com/wp-content/uploads/2022/04/4B1A2076-2-2_RR-1.jpg", "205": "https://maximemangold.com/wp-content/uploads/2022/04/FLORES-A1-PLAN-50-RDC_20220428-03.png", "300": "https://maximemangold.com/wp-content/uploads/2022/05/atrio-composicao-final-v2_300dpi_crop.jpg", "302": "https://maximemangold.com/wp-content/uploads/2022/05/11_b_Fotomontagem_01_001a_HD_02300dpi_crop.jpg", "312": "https://maximemangold.com/wp-content/uploads/2022/05/A.06.1-COUPES-200_mobile-02.png", "307": "https://maximemangold.com/wp-content/uploads/2022/05/concert-composicao-final_300dpi_crop.jpg", "101": "https://maximemangold.com/wp-content/uploads/2022/04/BRU2648.jpg", "105": "https://maximemangold.com/wp-content/uploads/2022/04/mono-elements-02-1.png", "108": "https://maximemangold.com/wp-content/uploads/2022/04/BRU2782-HDR.jpg", "110": "https://maximemangold.com/wp-content/uploads/2022/04/MONO-A2-COUPE-100-01-1.jpg", "600": "https://maximemangold.com/wp-content/uploads/2022/06/01-EXPO_300DPI.jpg", "601": "https://maximemangold.com/wp-content/uploads/2022/06/FABRICA-FACADE-5000.png", "602": "https://maximemangold.com/wp-content/uploads/2022/06/FABRICA-PLANS-01-e1665748386373.jpg", "501": "https://maximemangold.com/wp-content/uploads/2022/05/VIEW03.jpg", "500": "https://maximemangold.com/wp-content/uploads/2022/05/03.5-AXO-PUBLI-02-02-1.png", "503": "https://maximemangold.com/wp-content/uploads/2022/05/VIEW-01_R.jpg"}
+const projects=[
+['Révéler','São Miguel',2018,'Installation pour le festival Walk&Talk à Vila Franca do Campo, aux Açores.','401 405 406 408 412'],
+['Opif','Lisboa',2021,'Bar à vin de 40 m² dans le quartier d’Anjos, Rua Maria.','000 001 004 006 012 014'],
+['Flores','Lisboa',2021,'Rua Manuel Bernardes, dans le centre de Lisbonne. 550 m².','206 202 211 213 205'],
+['Centro Cultural','Loures',2021,'Concours pour le centre culturel de Loures, Praça da Liberdade. 5 800 m².','300 302 312 307'],
+['Mono','Lisboa',2019,'Espace indépendant géré par des artistes, Rua Feio Terenas. 550 m².','101 105 108 110'],
+['Fábrica','Lisboa',2022,'Proposition pour le Hub Criativo do Beato. 2 500 m².','600 601 602'],
+['Metanoia','Lisboa',2020,'Concours pour le siège de l’Ordem dos Arquitectos. 690 m².','501 500 503']
+].map(([name,place,year,description,ids])=>({name,place,year,description,ids:ids.split(' ')}))
+const main=document.querySelector('main'),foot=document.querySelector('footer')
+const num=n=>String(n).padStart(2,'0')
+let sequence=0,slide=0,origin='index',saved=0,active,view
+const sets=[['401','000','206'],['101','405','012'],['300','500','600'],['211','105','001'],['503','202','412'],['408','601','006'],['004','110','213']]
+function picture(id,title){
+ const url=files[id]
+ return /\.mp4$/i.test(url)?'<video controls playsinline preload="metadata" src="'+url+'"></video>':'<img src="'+url+'" alt="'+title+'">'
+}
+function controls(i,n){
+ return '<div class="controls"><button class="arrow" aria-label="Précédent" onclick="move(-1)">←</button><span class="num" aria-live="polite">'+num(i+1)+' / '+num(n)+'</span><button class="arrow" aria-label="Suivant" onclick="move(1)">→</button></div>'
+}
+function move(step){
+ if(active){slide=(slide+step+active.ids.length)%active.ids.length;detail()}
+ else if(view==='sequence'){sequence=(sequence+step+sets.length)%sets.length;show()}
+}
+function show(){
+ main.innerHTML=sets[sequence].map(id=>{
+ const p=projects.find(p=>p.ids.includes(id))
+ return '<a class="tile" href="#projet/'+id+'">'+picture(id,p.name)+'<div class="line">'+p.name+'<small>'+p.year+'</small></div></a>'
+ }).join('')
+ foot.innerHTML='<a href="#index">Tous les projets (07)</a>'+controls(sequence,sets.length)
+}
+function detail(){
+ const p=active,id=p.ids[slide],media=picture(id,p.name+' — '+(slide+1))
+ main.innerHTML='<section><h1>'+p.name+'</h1><p>'+p.place+' · '+p.year+'</p>'+p.description+'</section><section>'+(media.startsWith('<video')?media:'<button class="tile" aria-label="Document suivant" onclick="move(1)">'+media+'</button>')+'<div class="thumbs">'+p.ids.map((k,i)=>'<button aria-label="Document '+(i+1)+'" aria-current="'+(slide===i)+'" onclick="slide='+i+';detail()">'+(/\.mp4$/i.test(files[k])?'▶':picture(k,''))+'</button>').join('')+'</div></section>'
+ foot.innerHTML='<a href="#'+origin+'">← '+(origin==='index'?'Index':'Séquence')+'</a>'+controls(slide,p.ids.length)
+}
+function render(){
+ const old=view
+ if(old==='index')saved=scrollY
+ const [page,id]=location.hash.slice(1).split('/')
+ active=page==='projet'&&projects.find(p=>p.ids.includes(id))
+ view=active?'viewer':['studio','index'].includes(page)?page:'sequence'
+ main.className=view
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+view))
+ foot.innerHTML=''
+ if(active){origin=old==='sequence'?'sequence':'index';slide=active.ids.indexOf(id);detail()}
+ else if(view==='sequence')show()
+ else if(view==='index'){
+ main.innerHTML=[...projects].sort((a,b)=>b.year-a.year).map(p=>'<a class="row" href="#projet/'+p.ids[0]+'">'+picture(p.ids[0],'')+p.name+'<span>'+p.place+'</span><small>'+p.year+'</small></a>').join('')
+ }else{
+ main.innerHTML='<p>“A continuous search for essential conditions of space”</p><p>Lisboa<br><a href="mailto:mail@maximemangold.com">mail@maximemangold.com</a><br><a href="https://www.instagram.com/maximemangold_architect/">Instagram ↗</a></p>'
+ }
+ scrollTo(0,view==='index'&&old==='viewer'?saved:0)
+}
+history.scrollRestoration='manual'
+onhashchange=render
+onkeydown=e=>{
+ if(e.target.tagName==='VIDEO')return
+ if(e.key==='ArrowRight')move(1)
+ if(e.key==='ArrowLeft')move(-1)
+ if(e.key==='Escape'&&active)location.hash=origin
+}
+render()
+</script>
+</html>
