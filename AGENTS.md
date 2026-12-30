@@ -66,6 +66,14 @@ Maxime est architecte et souhaite développer progressivement sa compréhension 
 - Favoriser l'autonomie future de Maxime.
 - Ne pas introduire de complexité technique prématurée.
 
+### Choix du modèle et optimisation
+
+Pour NEWSITE, suivre le [guide de sélection des modèles](MODEL_SELECTION_GUIDE.md). Ses recommandations sont expérimentales. Les adapter à la difficulté de la tâche en préservant la qualité architecturale, éditoriale et technique.
+
+- À chaque transition importante, préciser l’objectif suivant, le modèle et le niveau de raisonnement conseillés, la vitesse si elle est réglable, la raison du choix et la nécessité éventuelle d’une validation. Expliquer aussi pourquoi conserver le réglage actuel lorsqu’il suffit.
+- Choisir le niveau suffisant le plus sobre. Distinguer vitesse et raisonnement. Éviter les changements pour les opérations mineures. Si une tâche coûteuse exige un changement, laisser Maxime le faire avant de la lancer. Ne pas supposer le modèle actif, le quota restant ou les économies réalisées.
+- Distinguer recherche, décision, exécution et vérification. Réutiliser les ressources disponibles, isoler la question à tester et discuter des résultats avant d’étendre un essai. Préserver les versions acquises.
+
 ## Identité et contenu
 
 - Nom public exact **Maxime Mangold Architect**, au singulier. PRAE désigne la recherche personnelle de Maxime. MAM et MARCH appartiennent à l’histoire graphique du studio.
